@@ -20,6 +20,7 @@ try {
 const { openDatabase } = require('./db');
 const { seedIfEmpty } = require('./seed');
 const { createApp } = require('./app');
+const { nettoyerSessions } = require('./auth');
 
 const PORT = Number(process.env.PORT) || 3000;
 const DB_PATH = path.resolve(__dirname, '..', process.env.DB_PATH || './data/takecare.db');
@@ -29,6 +30,7 @@ const importDonnees = seedIfEmpty(db);
 if (importDonnees.importe) {
   console.log(`Données véhicules importées : ${importDonnees.ajoutes} ajoutés, ${importDonnees.misAJour} mis à jour.`);
 }
+nettoyerSessions(db);
 const app = createApp(db);
 
 const server = app.listen(PORT, () => {
