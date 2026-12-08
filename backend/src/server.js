@@ -8,12 +8,14 @@ try {
 }
 
 const { openDatabase } = require('./db');
+const { seedIfEmpty } = require('./seed');
 const { createApp } = require('./app');
 
 const PORT = Number(process.env.PORT) || 3000;
 const DB_PATH = path.resolve(__dirname, '..', process.env.DB_PATH || './data/takecare.db');
 
 const db = openDatabase(DB_PATH);
+seedIfEmpty(db);
 const app = createApp(db);
 
 const server = app.listen(PORT, () => {
