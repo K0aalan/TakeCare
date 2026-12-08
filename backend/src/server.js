@@ -1,5 +1,15 @@
 const path = require('node:path');
 
+// Vérifie que les dépendances sont installées avant de démarrer,
+// pour afficher un message clair plutôt qu'une longue erreur technique.
+try {
+  require.resolve('express');
+} catch {
+  console.error('\nTake Care ne peut pas démarrer : les dépendances ne sont pas installées.');
+  console.error('Lance « npm install » dans le dossier du projet, puis « npm start ».\n');
+  process.exit(1);
+}
+
 // Charge le fichier .env s'il existe (fonction intégrée à Node.js).
 try {
   process.loadEnvFile(path.join(__dirname, '..', '.env'));
