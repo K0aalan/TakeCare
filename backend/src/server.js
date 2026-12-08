@@ -1,6 +1,6 @@
 const path = require('node:path');
 
-// Charge le fichier .env s'il existe (fonction intégrée à Node.js 20.12+).
+// Charge le fichier .env s'il existe (fonction intégrée à Node.js).
 try {
   process.loadEnvFile(path.join(__dirname, '..', '.env'));
 } catch {

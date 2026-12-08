@@ -6,6 +6,8 @@
  * être vérifiés avant tout usage réel.
  */
 
+const { transaction } = require('./db');
+
 const VEHICULES = [
   {
     marque: 'Renault', modele: 'Clio IV', motorisation: '1.5 dCi 90', carburant: 'diesel',
@@ -261,12 +263,12 @@ function seedIfEmpty(db) {
       INSERT INTO problemes (vehicule_id, titre, description, gravite, km_apparition)
       VALUES (@vehicule_id, @titre, @description, @gravite, @km_apparition)
     `);
-    db.transaction(() => {
+    transaction(db, () => {
       for (const { problemes, ...v } of VEHICULES) {
         const { lastInsertRowid } = insVehicule.run(v);
         for (const p of problemes) insProbleme.run({ ...p, vehicule_id: lastInsertRowid });
       }
-    })();
+    });
   }
 
   const nbPoints = db.prepare('SELECT COUNT(*) AS n FROM checklist_points').get().n;
@@ -275,7 +277,7 @@ function seedIfEmpty(db) {
       INSERT INTO checklist_points (categorie, ordre, libelle, conseil, eliminatoire, concerne)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
-    db.transaction(() => {
+    transaction(db, () => {
       let ordre = 0;
       for (const { categorie, points } of CHECKLIST) {
         for (const p of points) {
@@ -283,7 +285,7 @@ function seedIfEmpty(db) {
           insPoint.run(categorie, ordre, p.libelle, p.conseil, p.eliminatoire ? 1 : 0, p.concerne);
         }
       }
-    })();
+    });
   }
 }
 
