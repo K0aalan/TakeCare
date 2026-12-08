@@ -1,0 +1,48 @@
+-- Schéma de la base Take Care.
+-- "IF NOT EXISTS" : le script peut être relancé à chaque démarrage sans effacer les données.
+
+-- Un véhicule = une marque, un modèle et une motorisation sur une période.
+-- Les deux seuils de kilométrage donnent le verdict :
+--   km < km_bonne_idee            -> bonne idée
+--   km_bonne_idee <= km <= km_ok  -> OK
+--   km > km_ok                    -> mauvaise idée
+CREATE TABLE IF NOT EXISTS vehicules (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  marque        TEXT    NOT NULL,
+  modele        TEXT    NOT NULL,
+  motorisation  TEXT    NOT NULL,
+  carburant     TEXT    NOT NULL CHECK (carburant IN ('essence', 'diesel', 'hybride', 'electrique', 'gpl')),
+  annee_debut   INTEGER NOT NULL,
+  annee_fin     INTEGER,
+  km_bonne_idee INTEGER NOT NULL CHECK (km_bonne_idee > 0),
+  km_ok         INTEGER NOT NULL CHECK (km_ok > km_bonne_idee),
+  description   TEXT    NOT NULL DEFAULT '',
+  created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Problèmes connus d'un véhicule. Supprimer le véhicule supprime ses problèmes.
+CREATE TABLE IF NOT EXISTS problemes (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  vehicule_id    INTEGER NOT NULL REFERENCES vehicules(id) ON DELETE CASCADE,
+  titre          TEXT    NOT NULL,
+  description    TEXT    NOT NULL DEFAULT '',
+  gravite        TEXT    NOT NULL CHECK (gravite IN ('haute', 'moyenne', 'faible')),
+  km_apparition  INTEGER,
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Points de la check-list de visite.
+-- "concerne" vaut NULL pour tous les véhicules, ou un carburant pour un point spécifique.
+CREATE TABLE IF NOT EXISTS checklist_points (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  categorie    TEXT    NOT NULL,
+  ordre        INTEGER NOT NULL,
+  libelle      TEXT    NOT NULL,
+  conseil      TEXT    NOT NULL DEFAULT '',
+  eliminatoire INTEGER NOT NULL DEFAULT 0 CHECK (eliminatoire IN (0, 1)),
+  concerne     TEXT    CHECK (concerne IS NULL OR concerne IN ('essence', 'diesel', 'hybride', 'electrique', 'gpl'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_problemes_vehicule ON problemes(vehicule_id);
+CREATE INDEX IF NOT EXISTS idx_vehicules_marque ON vehicules(marque);
