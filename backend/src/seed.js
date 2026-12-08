@@ -203,6 +203,18 @@ function importerVehicules(db) {
   let ajoutes = 0;
   let misAJour = 0;
   transaction(db, () => {
+    // Les exemples de la première version, remplacés par des fiches sourcées sous
+    // un autre nom, sont retirés… seulement s'ils n'ont jamais été modifiés à la main.
+    if (versionBase < 2) {
+      const retirer = db.prepare(`
+        DELETE FROM vehicules
+        WHERE marque = ? AND modele = ? AND motorisation = ? AND updated_at = created_at
+      `);
+      for (const [marque, modele, motorisation] of DONNEES.anciens_exemples || []) {
+        retirer.run(marque, modele, motorisation);
+      }
+    }
+
     for (const v of DONNEES.vehicules) {
       const valeurs = {
         marque: v.marque, modele: v.modele, motorisation: v.motorisation, carburant: v.carburant,
