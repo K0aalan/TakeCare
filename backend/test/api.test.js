@@ -8,11 +8,13 @@ const path = require('node:path');
 const { openDatabase } = require('../src/db');
 const { seedIfEmpty } = require('../src/seed');
 const { createApp } = require('../src/app');
+const { hacherMotDePasse } = require('../src/auth');
 
 let server;
 let base;
 let dossier;
 let dbPath;
+let cookie = '';
 
 function demarrer() {
   const db = openDatabase(dbPath);
@@ -25,7 +27,7 @@ function demarrer() {
 async function api(methode, url, corps) {
   const res = await fetch(base + url, {
     method: methode,
-    headers: corps ? { 'Content-Type': 'application/json' } : {},
+    headers: { ...(corps ? { 'Content-Type': 'application/json' } : {}), ...(cookie ? { Cookie: cookie } : {}) },
     body: corps ? JSON.stringify(corps) : undefined
   });
   const texte = await res.text();
@@ -43,6 +45,16 @@ before(async () => {
   const { s, db } = await demarrer();
   server = { s, db };
   base = `http://localhost:${s.address().port}/api`;
+
+  // Les modifications de véhicules sont réservées aux admins : on se connecte en admin.
+  db.prepare("INSERT INTO utilisateurs (email, mot_de_passe_hash, role) VALUES ('admin@test.fr', ?, 'admin')")
+    .run(await hacherMotDePasse('motdepasse-admin'));
+  const res = await fetch(`${base}/auth/connexion`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'admin@test.fr', mot_de_passe: 'motdepasse-admin' })
+  });
+  cookie = res.headers.get('set-cookie').split(';')[0];
 });
 
 after(() => {
