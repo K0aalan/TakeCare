@@ -37,22 +37,25 @@ Aucune base de données à installer : le projet utilise le module SQLite intég
 
 ### Lancer le projet
 
+Toutes les commandes se tapent **à la racine du projet** (le dossier `TakeCare`).
+
 ```bash
 # 1. Cloner le dépôt
 git clone https://github.com/K0aalan/TakeCare.git
-cd TakeCare/backend
+cd TakeCare
 
-# 2. Installer les dépendances
+# 2. Installer les dépendances (installe aussi celles du dossier backend)
 npm install
 
-# 3. Créer le fichier de configuration (facultatif, les valeurs par défaut suffisent)
-cp .env.example .env        # Windows (PowerShell) : copy .env.example .env
-
-# 4. Démarrer le serveur
+# 3. Démarrer le serveur
 npm start
 ```
 
 Ouvrir ensuite **http://localhost:3000** dans le navigateur.
+
+> **L'étape `npm install` est obligatoire.** Sans elle, le serveur s'arrête avec le message « les dépendances ne sont pas installées ». Après chaque `git pull` qui modifie `package.json`, relancez `npm install`.
+
+Configuration facultative : pour changer le port ou l'emplacement de la base, copier `backend/.env.example` en `backend/.env` et modifier les valeurs (`copy backend\.env.example backend\.env` sous Windows).
 
 Au premier lancement, le fichier `backend/data/takecare.db` est créé et rempli avec les données d'exemple.
 
@@ -67,7 +70,6 @@ Pour repartir de zéro, arrêter le serveur et supprimer ce fichier : il sera re
 ### Lancer les tests
 
 ```bash
-cd backend
 npm test
 ```
 
@@ -101,6 +103,7 @@ TakeCare/
 │   ├── css/style.css    Styles, repris de la maquette
 │   ├── js/              Un script par page + commun.js (appels à l'API)
 │   └── fonts/           Polices Russo One et Archivo (licence SIL OFL)
+├── package.json       Scripts pour tout installer et lancer depuis la racine
 ├── .gitignore
 └── README.md
 ```
