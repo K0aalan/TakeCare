@@ -63,8 +63,10 @@ function vehiculesRouter(db) {
     const { donnees, erreur } = validerVehicule(req.body || {});
     if (erreur) return res.status(400).json({ erreur });
     const { lastInsertRowid } = db.prepare(`
-      INSERT INTO vehicules (marque, modele, motorisation, carburant, annee_debut, annee_fin, km_bonne_idee, km_ok, description)
-      VALUES (@marque, @modele, @motorisation, @carburant, @annee_debut, @annee_fin, @km_bonne_idee, @km_ok, @description)
+      INSERT INTO vehicules (marque, modele, motorisation, carburant, annee_debut, annee_fin, km_bonne_idee, km_ok,
+        description, puissance_ch, boite, distribution, points_forts, justification_seuils, sources)
+      VALUES (@marque, @modele, @motorisation, @carburant, @annee_debut, @annee_fin, @km_bonne_idee, @km_ok,
+        @description, @puissance_ch, @boite, @distribution, @points_forts, @justification_seuils, @sources)
     `).run(donnees);
     res.status(201).json({ ...trouver.get(lastInsertRowid), problemes: [] });
   });
@@ -79,6 +81,8 @@ function vehiculesRouter(db) {
       UPDATE vehicules SET marque = @marque, modele = @modele, motorisation = @motorisation,
         carburant = @carburant, annee_debut = @annee_debut, annee_fin = @annee_fin,
         km_bonne_idee = @km_bonne_idee, km_ok = @km_ok, description = @description,
+        puissance_ch = @puissance_ch, boite = @boite, distribution = @distribution, points_forts = @points_forts,
+        justification_seuils = @justification_seuils, sources = @sources,
         updated_at = datetime('now')
       WHERE id = @id
     `).run({ ...donnees, id });
@@ -100,8 +104,8 @@ function vehiculesRouter(db) {
     const { donnees, erreur } = validerProbleme(req.body || {});
     if (erreur) return res.status(400).json({ erreur });
     const { lastInsertRowid } = db.prepare(`
-      INSERT INTO problemes (vehicule_id, titre, description, gravite, km_apparition)
-      VALUES (@vehicule_id, @titre, @description, @gravite, @km_apparition)
+      INSERT INTO problemes (vehicule_id, titre, description, gravite, km_apparition, annees_concernees, source)
+      VALUES (@vehicule_id, @titre, @description, @gravite, @km_apparition, @annees_concernees, @source)
     `).run({ ...donnees, vehicule_id: id });
     res.status(201).json(db.prepare('SELECT * FROM problemes WHERE id = ?').get(lastInsertRowid));
   });

@@ -20,7 +20,8 @@ function problemesRouter(db) {
     if (erreur) return res.status(400).json({ erreur });
     db.prepare(`
       UPDATE problemes SET titre = @titre, description = @description,
-        gravite = @gravite, km_apparition = @km_apparition
+        gravite = @gravite, km_apparition = @km_apparition,
+        annees_concernees = @annees_concernees, source = @source
       WHERE id = @id
     `).run({ ...donnees, id });
     res.json(trouver.get(id));

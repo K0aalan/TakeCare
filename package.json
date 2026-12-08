@@ -1,0 +1,14 @@
+{
+  "name": "takecare",
+  "version": "1.0.0",
+  "description": "Take Care : l'assistant d'achat de voiture d'occasion. Ce fichier permet de tout lancer depuis la racine du projet.",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm install --prefix backend",
+    "start": "npm start --prefix backend",
+    "test": "npm test --prefix backend"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

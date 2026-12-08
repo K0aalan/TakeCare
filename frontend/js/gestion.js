@@ -80,6 +80,12 @@ async function editer(id) {
   $('v-km1').value = v.km_bonne_idee;
   $('v-km2').value = v.km_ok;
   $('v-description').value = v.description;
+  $('v-justification').value = v.justification_seuils || '';
+  $('v-puissance').value = v.puissance_ch ?? '';
+  $('v-boite').value = v.boite || '';
+  $('v-distribution').value = v.distribution || '';
+  $('v-forts').value = v.points_forts || '';
+  $('v-sources').value = v.sources || '';
   $('titre-form').textContent = `Modifier ${nomVehicule(v)}`;
   $('enregistrer').textContent = 'Enregistrer';
   afficherMessage($('erreur-vehicule'), '');
@@ -100,7 +106,13 @@ async function enregistrerVehicule(evenement) {
     annee_fin: lireKm($('v-fin').value),
     km_bonne_idee: lireKm($('v-km1').value),
     km_ok: lireKm($('v-km2').value),
-    description: $('v-description').value
+    description: $('v-description').value,
+    justification_seuils: $('v-justification').value,
+    puissance_ch: lireKm($('v-puissance').value),
+    boite: $('v-boite').value,
+    distribution: $('v-distribution').value,
+    points_forts: $('v-forts').value,
+    sources: $('v-sources').value
   };
   const id = $('v-id').value;
   try {
@@ -164,6 +176,8 @@ function editerProbleme(p) {
   $('p-gravite').value = p.gravite;
   $('p-km').value = p.km_apparition ?? '';
   $('p-description').value = p.description;
+  $('p-annees').value = p.annees_concernees || '';
+  $('p-source').value = p.source || '';
   $('titre-form-probleme').textContent = 'Modifier le problème';
   $('enregistrer-probleme').textContent = 'Enregistrer';
   $('annuler-probleme').hidden = false;
@@ -182,7 +196,9 @@ async function enregistrerProbleme(evenement) {
     titre: $('p-titre').value,
     gravite: $('p-gravite').value,
     km_apparition: lireKm($('p-km').value),
-    description: $('p-description').value
+    description: $('p-description').value,
+    annees_concernees: $('p-annees').value,
+    source: $('p-source').value
   };
   const id = $('p-id').value;
   try {
