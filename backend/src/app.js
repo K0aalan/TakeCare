@@ -3,6 +3,9 @@ const express = require('express');
 const { vehiculesRouter } = require('./routes/vehicules');
 const { problemesRouter } = require('./routes/problemes');
 const { checklistRouter } = require('./routes/checklist');
+const { authRouter } = require('./routes/auth');
+const { visitesRouter } = require('./routes/visites');
+const { chargerUtilisateur, exigerConnexion, exigerAdmin, verifierOrigine } = require('./auth');
 
 /**
  * Construit l'application Express à partir d'une connexion à la base.
@@ -10,17 +13,26 @@ const { checklistRouter } = require('./routes/checklist');
  */
 function createApp(db) {
   const app = express();
-  app.use(express.json());
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '100kb' }));
+  app.use('/api', verifierOrigine);
+  app.use(chargerUtilisateur(db));
 
   // Petite route pour vérifier que le serveur répond.
   app.get('/api/health', (req, res) => {
     res.json({ statut: 'ok' });
   });
 
+  // Lecture des véhicules ouverte à tous ; ajout, modification et suppression
+  // réservés aux administrateurs.
+  const ecritureAdmin = (req, res, next) => (req.method === 'GET' ? next() : exigerAdmin(req, res, next));
+
   // Routes de l'API
-  app.use('/api/vehicules', vehiculesRouter(db));
-  app.use('/api/problemes', problemesRouter(db));
+  app.use('/api/auth', authRouter(db));
+  app.use('/api/vehicules', ecritureAdmin, vehiculesRouter(db));
+  app.use('/api/problemes', ecritureAdmin, problemesRouter(db));
   app.use('/api/checklist', checklistRouter(db));
+  app.use('/api/visites', exigerConnexion, visitesRouter(db));
 
   // Fichiers statiques : l'interface (frontend) et le logo (assets).
   const racine = path.join(__dirname, '..', '..');

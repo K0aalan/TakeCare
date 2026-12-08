@@ -6,7 +6,8 @@
   "scripts": {
     "postinstall": "npm install --prefix backend",
     "start": "npm start --prefix backend",
-    "test": "npm test --prefix backend"
+    "test": "npm test --prefix backend",
+    "admin": "npm run admin --prefix backend --"
   },
   "engines": {
     "node": ">=22.13"

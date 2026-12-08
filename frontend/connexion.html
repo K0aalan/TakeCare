@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Connexion</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="colonnes" style="margin-top:clamp(32px,5vw,56px)">
+      <div class="principal" style="gap:16px">
+        <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Ton compte<br>Take Care</h1>
+        <p style="margin:0;max-width:560px">Avec un compte, tu enregistres chaque visite : l'état de chaque point de la check-list, le prix, le kilométrage et tes notes. Tu peux ensuite comparer plusieurs voitures pour choisir la bonne.</p>
+        <p style="margin:0;max-width:560px;font-size:15px">Ton mot de passe n'est jamais enregistré tel quel : seule une empreinte irréversible est gardée (hachage scrypt).</p>
+      </div>
+
+      <section class="cote" style="flex-basis:380px" aria-label="Connexion ou inscription">
+        <div class="onglets" role="tablist">
+          <button type="button" role="tab" id="onglet-connexion" aria-selected="true" aria-controls="form-connexion">Se connecter</button>
+          <button type="button" role="tab" id="onglet-inscription" aria-selected="false" aria-controls="form-inscription">Créer un compte</button>
+        </div>
+
+        <form id="form-connexion" class="carte ombre pile" role="tabpanel" aria-labelledby="onglet-connexion" novalidate>
+          <div class="champ"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" required></div>
+          <div class="champ"><label for="c-mdp">Mot de passe</label><input id="c-mdp" type="password" autocomplete="current-password" required></div>
+          <div id="erreur-connexion" class="message erreur" role="alert" hidden></div>
+          <button class="bouton" type="submit">Se connecter</button>
+        </form>
+
+        <form id="form-inscription" class="carte ombre pile" role="tabpanel" aria-labelledby="onglet-inscription" novalidate hidden>
+          <div class="champ"><label for="i-nom">Prénom (facultatif)</label><input id="i-nom" autocomplete="given-name" maxlength="60"></div>
+          <div class="champ"><label for="i-email">E-mail</label><input id="i-email" type="email" autocomplete="email" required></div>
+          <div class="champ">
+            <label for="i-mdp">Mot de passe</label>
+            <input id="i-mdp" type="password" autocomplete="new-password" minlength="8" required aria-describedby="aide-mdp">
+            <span id="aide-mdp" style="font-size:14px">8 caractères minimum.</span>
+          </div>
+          <div class="champ"><label for="i-mdp2">Confirme le mot de passe</label><input id="i-mdp2" type="password" autocomplete="new-password" required></div>
+          <div id="erreur-inscription" class="message erreur" role="alert" hidden></div>
+          <button class="bouton" type="submit">Créer mon compte</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Tes visites ne sont visibles que par toi.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/connexion.js"></script>
+</body>
+</html>

@@ -11,9 +11,8 @@
   <header class="entete">
     <div class="conteneur">
       <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
-      <nav aria-label="Navigation principale">
+      <nav id="navigation" aria-label="Navigation principale">
         <a href="index.html">Rechercher</a>
-        <a href="gestion.html">Gestion</a>
       </nav>
     </div>
   </header>
@@ -21,9 +20,9 @@
   <main class="conteneur">
     <div class="section" style="gap:16px">
       <a id="retour" href="index.html" style="font-weight:700">← Retour</a>
-      <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Check-list<br>de visite</h1>
+      <h1 id="titre-page" style="font-size:clamp(36px,6vw,72px);line-height:0.95">Check-list<br>de visite</h1>
       <p id="sous-titre" style="margin:0;font-weight:700"></p>
-      <p style="margin:0;max-width:720px"><span class="pastille rouge">Éliminatoire</span> Si ce point est mauvais ou refusé par le vendeur, n'achète pas.</p>
+      <p style="margin:0;max-width:760px">Pour chaque point, indique <strong>OK</strong> ou <strong>Défaut</strong>. <span class="pastille rouge">Éliminatoire</span> : si ce point est en défaut ou refusé par le vendeur, n'achète pas.</p>
       <div id="message" class="message erreur" role="alert" hidden></div>
     </div>
 
@@ -33,16 +32,54 @@
         <div class="avancement">
           <span class="legende masque-mobile" style="color:var(--gris)">Avancement</span>
           <div class="compte"><span id="faits">0</span><small> / <span id="total">0</span></small></div>
-          <div class="barre" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" id="barre"><div></div></div>
+          <div class="barre" role="progressbar" aria-label="Points évalués" aria-valuemin="0" id="barre"><div></div></div>
           <p id="reste" style="margin:0"></p>
-          <button class="bouton secondaire petit masque-mobile reinitialiser" type="button">Tout décocher</button>
+          <p id="statut" class="statut-sauvegarde" role="status"></p>
         </div>
-        <p class="masque-mobile" style="margin:0;font-size:15px">Tes cases cochées sont gardées dans ce navigateur, pour reprendre la visite plus tard.</p>
+
       </aside>
+
       <div class="principal" style="gap:36px">
+        <!-- Visiteur non connecté -->
+        <div id="bloc-anonyme" class="carte pile" hidden>
+          <h2 style="font-size:20px">Garde une trace</h2>
+          <p style="margin:0">Tes réponses sont gardées dans ce navigateur. <a id="lien-connexion" href="connexion.html">Connecte-toi</a> pour enregistrer cette visite et la comparer avec d'autres voitures.</p>
+        </div>
+
+        <!-- Connecté, visite pas encore enregistrée -->
+        <form id="form-nouvelle" class="carte ombre-rouge pile" novalidate hidden>
+          <h2 style="font-size:20px">Enregistrer cette visite</h2>
+          <div class="champ"><label for="n-titre">Nom de la visite</label><input id="n-titre" maxlength="120" placeholder="Ex. Clio grise, Lyon" required></div>
+          <div class="grille" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="champ"><label for="n-km">Kilométrage</label><input id="n-km" inputmode="numeric" placeholder="120 000"></div>
+            <div class="champ"><label for="n-prix">Prix (€)</label><input id="n-prix" inputmode="numeric" placeholder="8 500"></div>
+          </div>
+          <div class="champ"><label for="n-lien">Lien de l'annonce</label><input id="n-lien" type="url" maxlength="500" placeholder="https://…"></div>
+          <div id="erreur-nouvelle" class="message erreur" role="alert" hidden></div>
+          <button class="bouton" type="submit">Enregistrer la visite</button>
+        </form>
+
+        <!-- Visite enregistrée -->
+        <details id="bloc-visite" class="carte" hidden>
+          <summary class="titre" style="font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center">Infos de la visite : prix, kilométrage, notes</summary>
+        <form id="form-visite" class="pile" novalidate style="margin-top:16px">
+          <div class="champ"><label for="v-titre">Nom de la visite</label><input id="v-titre" maxlength="120" required></div>
+          <div class="grille" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="champ"><label for="v-km">Kilométrage</label><input id="v-km" inputmode="numeric"></div>
+            <div class="champ"><label for="v-prix">Prix (€)</label><input id="v-prix" inputmode="numeric"></div>
+          </div>
+          <div class="champ"><label for="v-lieu">Lieu</label><input id="v-lieu" maxlength="120"></div>
+          <div class="champ"><label for="v-lien">Lien de l'annonce</label><input id="v-lien" type="url" maxlength="500" placeholder="https://…"></div>
+          <div class="champ"><label for="v-notes">Notes</label><textarea id="v-notes" maxlength="5000" placeholder="Impressions, bruits, négociation…"></textarea></div>
+          <div id="erreur-visite" class="message erreur" role="alert" hidden></div>
+          <div class="actions">
+            <button class="bouton noir petit" type="submit">Enregistrer les infos</button>
+            <a class="bouton secondaire petit" href="mes-visites.html">Mes visites</a>
+          </div>
+        </form>
+        </details>
         <div id="liste" class="pile" style="gap:36px"></div>
-        <p class="seulement-mobile" style="margin:0;font-size:15px">Tes cases cochées sont gardées dans ce navigateur.</p>
-        <button class="bouton secondaire seulement-mobile reinitialiser" type="button">Tout décocher</button>
+        <button id="reinitialiser" class="bouton secondaire" type="button" style="align-self:flex-start">Tout effacer</button>
       </div>
     </div>
   </main>

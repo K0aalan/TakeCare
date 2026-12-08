@@ -112,7 +112,7 @@ async function demarrer() {
           el('div', { class: 'carte pile' },
             el('h2', { style: 'font-size:20px' }, 'Avant d\'y aller'),
             el('p', { style: 'margin:0' }, 'Demande au vendeur le carnet d\'entretien, les factures et le dernier contrôle technique.'),
-            el('a', { href: `gestion.html?id=${v.id}`, style: 'font-weight:700' }, 'Modifier cette fiche')
+            el('a', { href: `gestion.html?id=${v.id}`, style: 'font-weight:700', 'data-admin': true }, 'Modifier cette fiche')
           )
         )
       )

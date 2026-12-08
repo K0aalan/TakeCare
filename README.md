@@ -12,7 +12,9 @@ L'utilisateur choisit la marque, le modèle, la motorisation et le kilométrage 
 - **les problèmes connus** du modèle, classés par gravité ;
 - **une check-list de visite** de plus de 110 points, en 12 catégories, adaptée au carburant. Les points *éliminatoires* y sont signalés et l'avancement est suivi.
 
-Une page **Gestion** permet d'ajouter, modifier et supprimer les véhicules et leurs problèmes connus (CRUD). Tout est enregistré dans une base SQLite.
+**Avec un compte**, l'utilisateur enregistre chacune de ses visites : pour chaque point de la check-list, *OK* ou *Défaut*, plus le prix, le kilométrage, le lien de l'annonce et ses notes. Il peut ensuite **comparer 2 à 4 visites** côte à côte, par exemple deux Clio IV, pour choisir la bonne.
+
+Une page **Gestion**, réservée aux **administrateurs**, permet d'ajouter, modifier et supprimer les véhicules et leurs problèmes connus (CRUD). Tout est enregistré dans une base SQLite.
 
 ### Les données
 
@@ -69,9 +71,20 @@ Au premier lancement, le fichier `backend/data/takecare.db` est créé et rempli
 
 **Mise à jour des données.** Les véhicules viennent du fichier `backend/src/donnees/vehicules.json`, qui porte un numéro de version. Au démarrage, si ce numéro est plus récent que celui de la base, les véhicules du fichier sont ajoutés ou mis à jour (même marque, modèle et motorisation). Les véhicules ajoutés à la main dans Gestion sont conservés. Une base créée avec une ancienne version reçoit les nouvelles colonnes automatiquement, sans perte de données.
 
+### Créer un compte administrateur
+
+1. Démarrer le site et créer un compte depuis **Connexion › Créer un compte**. Tout nouveau compte est un compte utilisateur.
+2. Dans un second terminal, à la racine du projet :
+
+```bash
+npm run admin -- votre.email@exemple.fr
+```
+
+3. Se reconnecter : le menu **Gestion** apparaît. Pour retirer les droits : `npm run admin -- votre.email@exemple.fr --retirer`.
+
 ### Vérifier la persistance des données
 
-1. Dans **Gestion**, ajouter un véhicule.
+1. Connecté en administrateur, ajouter un véhicule dans **Gestion** (ou enregistrer une visite avec un compte utilisateur).
 2. Arrêter le serveur (`Ctrl + C`), puis le relancer avec `npm start`.
 3. Le véhicule est toujours là : il est enregistré dans le fichier `backend/data/takecare.db`.
 
@@ -83,7 +96,7 @@ Pour repartir de zéro, arrêter le serveur et supprimer ce fichier : il sera re
 npm test
 ```
 
-Les tests vérifient le CRUD, la validation, le calcul du verdict, la check-list et la persistance après un redémarrage.
+Les tests vérifient le CRUD, la validation, le calcul du verdict, la check-list, la persistance après un redémarrage, les comptes (hachage des mots de passe, sessions, blocage après 5 échecs), les droits administrateur et la confidentialité des visites.
 
 ---
 
@@ -96,21 +109,26 @@ TakeCare/
 │   ├── src/
 │   │   ├── server.js    Démarrage : lit .env, ouvre la base, lance le serveur
 │   │   ├── app.js       Application Express : routes /api + fichiers du frontend
+│   │   ├── auth.js      Hachage des mots de passe, sessions, droits
 │   │   ├── db.js        Ouverture du fichier SQLite et création des tables
 │   │   ├── schema.sql   Structure de la base
 │   │   ├── seed.js      Check-list et import versionné des véhicules
 │   │   ├── donnees/     vehicules.json : 144 véhicules et leurs problèmes sourcés
 │   │   ├── validation.js Contrôle des données reçues
 │   │   ├── verdict.js   Calcul du verdict selon les seuils du véhicule
-│   │   └── routes/      vehicules.js, problemes.js, checklist.js
+│   │   └── routes/      vehicules, problemes, checklist, auth, visites
+│   ├── scripts/admin.js Donner ou retirer le rôle administrateur
 │   ├── test/            Tests de l'API (node:test)
 │   ├── data/            Fichier de base de données (ignoré par Git)
 │   └── .env.example     Modèle de configuration, sans secret
 ├── frontend/            Interface web en HTML, CSS et JavaScript (Membre B)
 │   ├── index.html       Recherche et verdict
 │   ├── vehicule.html    Fiche d'un véhicule et problèmes connus
-│   ├── checklist.html   Check-list de visite
-│   ├── gestion.html     Ajout, modification, suppression (CRUD)
+│   ├── checklist.html   Check-list de visite (OK / Défaut), enregistrable
+│   ├── connexion.html   Connexion et création de compte
+│   ├── mes-visites.html Visites enregistrées, choix pour comparer
+│   ├── comparer.html    Comparaison de 2 à 4 visites
+│   ├── gestion.html     Ajout, modification, suppression (admin)
 │   ├── css/style.css    Styles, repris de la maquette
 │   ├── js/              Un script par page + commun.js (appels à l'API)
 │   └── fonts/           Polices Russo One et Archivo (licence SIL OFL)
@@ -126,9 +144,12 @@ TakeCare/
 | `vehicules` | Un modèle et une motorisation sur une période | `marque`, `modele`, `motorisation`, `carburant`, `annee_debut`, `annee_fin`, `km_bonne_idee`, `km_ok`, `description`, `puissance_ch`, `boite`, `distribution`, `points_forts`, `justification_seuils`, `sources` |
 | `problemes` | Problèmes connus d'un véhicule | `vehicule_id` (clé étrangère), `titre`, `description`, `gravite` (haute, moyenne, faible), `km_apparition`, `annees_concernees`, `source` |
 | `meta` | Informations internes | `cle`, `valeur` (par exemple la version des données importées) |
+| `utilisateurs` | Comptes | `email` (unique), `nom`, `mot_de_passe_hash` (empreinte scrypt), `role` (utilisateur ou admin) |
+| `sessions` | Connexions en cours | `utilisateur_id`, `jeton_hash` (empreinte SHA-256 du jeton), `expire_le` |
+| `visites` | Visites enregistrées | `utilisateur_id`, `vehicule_id`, `titre`, `km`, `prix`, `annonce_url`, `lieu`, `notes`, `etats` (JSON : point → ok ou defaut) |
 | `checklist_points` | Points de la check-list | `categorie`, `ordre`, `libelle`, `conseil`, `eliminatoire`, `concerne` (vide = tous, sinon un carburant) |
 
-Supprimer un véhicule supprime ses problèmes connus (`ON DELETE CASCADE`).
+Supprimer un véhicule supprime ses problèmes connus (`ON DELETE CASCADE`). Les visites qui le concernent sont conservées : elles gardent le nom du véhicule.
 
 **Règle du verdict**, avec les deux seuils du véhicule :
 
@@ -155,8 +176,25 @@ Le serveur Express sert à la fois l'interface (dossier `frontend`) et l'API (ad
 | GET, PUT, DELETE | `/api/problemes/:id` | Lire, modifier, supprimer un problème |
 | GET | `/api/checklist?carburant=diesel` | Check-list (points communs et points du carburant) |
 | GET | `/api/health` | Vérifier que le serveur répond |
+| POST | `/api/auth/inscription` | Créer un compte (rôle utilisateur) et se connecter |
+| POST | `/api/auth/connexion` | Se connecter |
+| POST | `/api/auth/deconnexion` | Se déconnecter |
+| GET | `/api/auth/moi` | Compte connecté (ou `null`) |
+| GET, POST | `/api/visites` | Mes visites / enregistrer une visite *(connecté)* |
+| GET, PUT, DELETE | `/api/visites/:id` | Lire, modifier (même partiellement), supprimer une de mes visites *(connecté)* |
+| GET | `/api/visites/comparer?ids=1,2` | Comparer 2 à 4 de mes visites *(connecté)* |
 
-En cas d'erreur, l'API répond avec un code HTTP adapté (400, 404) et un message en français : `{ "erreur": "…" }`.
+Les routes POST, PUT et DELETE des véhicules et des problèmes sont **réservées aux administrateurs** (401 si non connecté, 403 si pas admin). La lecture reste ouverte à tous.
+
+En cas d'erreur, l'API répond avec un code HTTP adapté (400, 401, 403, 404, 409, 429) et un message en français : `{ "erreur": "…" }`.
+
+### Sécurité des comptes
+
+- **Mots de passe** : ils ne sont ni stockés en clair ni chiffrés, car un chiffrement se déchiffre avec une clé. Ils sont **hachés avec scrypt** (module `node:crypto` intégré à Node.js), avec un sel aléatoire propre à chaque compte. scrypt est volontairement lent et gourmand en mémoire, ce qui rend les attaques par force brute coûteuses. Même avec la base de données, on ne peut pas retrouver un mot de passe. La vérification compare les empreintes à temps constant.
+- **Sessions** : un jeton aléatoire de 256 bits est placé dans un cookie `HttpOnly`, inaccessible au JavaScript de la page, et `SameSite=Lax`. Il expire après 7 jours. La base ne garde que l'empreinte SHA-256 du jeton.
+- **Force brute** : après 5 mauvais mots de passe, la connexion est bloquée 15 minutes pour ce compte et cette adresse IP. Le message d'erreur est le même, que l'e-mail existe ou non.
+- **Requêtes d'autres sites (CSRF)** : en plus du cookie `SameSite`, toute requête qui modifie des données venant d'une autre origine est refusée.
+- **Droits** : chaque utilisateur ne voit que ses propres visites. Seuls les administrateurs modifient les véhicules, et le serveur le vérifie à chaque requête, pas seulement l'interface.
 
 Les cases cochées de la check-list sont gardées dans le navigateur (`localStorage`). C'est une préférence propre à chaque visiteur, pas une donnée métier.
 

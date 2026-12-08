@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Mes visites</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="section" style="gap:16px">
+      <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Mes visites</h1>
+      <p style="margin:0;max-width:720px">Chaque voiture que tu as vue, avec l'état de sa check-list. Coche 2 à 4 visites pour les comparer côte à côte.</p>
+      <div id="message" class="message erreur" role="alert" hidden></div>
+      <div class="actions">
+        <a class="bouton" href="index.html">+ Nouvelle visite</a>
+      </div>
+      <div class="champ" style="max-width:420px">
+        <label for="filtre">Filtrer par véhicule</label>
+        <select id="filtre"><option value="">Tous les véhicules</option></select>
+      </div>
+    </div>
+
+    <div id="liste" class="grille-large" style="margin-top:24px" aria-live="polite"></div>
+  </main>
+
+  <div id="barre-comparer" class="barre-comparer" hidden>
+    <span id="texte-comparer"></span>
+    <a id="bouton-comparer" class="bouton" href="comparer.html">Comparer</a>
+  </div>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Tes visites ne sont visibles que par toi.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/mes-visites.js"></script>
+</body>
+</html>

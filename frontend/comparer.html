@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Comparer mes visites</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="section" style="gap:16px">
+      <a href="mes-visites.html" style="font-weight:700">← Mes visites</a>
+      <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Comparer</h1>
+      <div id="message" class="message erreur" role="alert" hidden></div>
+      <div id="lecture"></div>
+    </div>
+
+    <section class="section" aria-labelledby="titre-resume">
+      <h2 id="titre-resume">En résumé</h2>
+      <div class="defilement"><table id="resume" class="tableau-comparaison"></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-details">
+      <h2 id="titre-details">Point par point</h2>
+      <label class="case-comparer"><input id="seulement-differences" type="checkbox" checked> Afficher seulement les points où les visites diffèrent</label>
+      <div class="defilement"><table id="details" class="tableau-comparaison"></table></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Comparaison indicative : en cas de doute, fais appel à un professionnel.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/comparer.js"></script>
+</body>
+</html>

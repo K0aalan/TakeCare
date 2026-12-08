@@ -61,3 +61,51 @@ CREATE TABLE IF NOT EXISTS checklist_points (
 
 CREATE INDEX IF NOT EXISTS idx_problemes_vehicule ON problemes(vehicule_id);
 CREATE INDEX IF NOT EXISTS idx_vehicules_marque ON vehicules(marque);
+
+-- ---------- Comptes ----------
+
+-- Le mot de passe n'est jamais stocké : seulement son empreinte scrypt
+-- (hachage lent et salé, irréversible). Voir src/auth.js.
+CREATE TABLE IF NOT EXISTS utilisateurs (
+  id                INTEGER PRIMARY KEY AUTOINCREMENT,
+  email             TEXT    NOT NULL UNIQUE COLLATE NOCASE,
+  nom               TEXT    NOT NULL DEFAULT '',
+  mot_de_passe_hash TEXT    NOT NULL,
+  role              TEXT    NOT NULL DEFAULT 'utilisateur' CHECK (role IN ('utilisateur', 'admin')),
+  created_at        TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Sessions de connexion. Le jeton du cookie n'est pas stocké en clair :
+-- seulement son empreinte SHA-256, pour qu'une fuite de la base ne permette pas de se connecter.
+CREATE TABLE IF NOT EXISTS sessions (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  utilisateur_id INTEGER NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  jeton_hash     TEXT    NOT NULL UNIQUE,
+  expire_le      TEXT    NOT NULL,
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ---------- Visites enregistrées ----------
+
+-- Une visite = une voiture vue par un utilisateur, avec l'état de chaque point
+-- de la check-list : etats = {"12": "ok", "15": "defaut"} (JSON).
+-- Si un admin supprime le véhicule, la visite reste (vehicule_id devient NULL,
+-- le nom est gardé dans vehicule_nom).
+CREATE TABLE IF NOT EXISTS visites (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  utilisateur_id INTEGER NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  vehicule_id    INTEGER REFERENCES vehicules(id) ON DELETE SET NULL,
+  vehicule_nom   TEXT    NOT NULL DEFAULT '',
+  titre          TEXT    NOT NULL,
+  km             INTEGER,
+  prix           INTEGER,
+  annonce_url    TEXT    NOT NULL DEFAULT '',
+  lieu           TEXT    NOT NULL DEFAULT '',
+  notes          TEXT    NOT NULL DEFAULT '',
+  etats          TEXT    NOT NULL DEFAULT '{}',
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now')),
+  updated_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_sessions_utilisateur ON sessions(utilisateur_id);
+CREATE INDEX IF NOT EXISTS idx_visites_utilisateur ON visites(utilisateur_id);

@@ -123,3 +123,49 @@ function afficherMessage(zone, texte, type = 'erreur') {
 function parametre(nom) {
   return new URLSearchParams(window.location.search).get(nom);
 }
+
+// ---------- Compte connecté et navigation ----------
+
+/** Promesse de l'utilisateur connecté (ou null), partagée par toute la page. */
+const utilisateurCourant = fetch('/api/auth/moi')
+  .then((r) => (r.ok ? r.json() : { utilisateur: null }))
+  .then((d) => d.utilisateur)
+  .catch(() => null);
+
+/** Adresse de retour sûre : seulement une page de ce site. */
+function adresseRetour() {
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  return encodeURIComponent(page + window.location.search);
+}
+
+async function seDeconnecter() {
+  try {
+    await api('POST', '/auth/deconnexion');
+  } finally {
+    window.location.href = 'index.html';
+  }
+}
+
+/** Construit le menu selon le compte : visites pour les connectés, Gestion pour les admins. */
+async function construireNavigation() {
+  const nav = document.getElementById('navigation');
+  if (!nav) return;
+  const moi = await utilisateurCourant;
+  document.body.classList.toggle('est-admin', Boolean(moi && moi.role === 'admin'));
+  document.body.classList.toggle('est-connecte', Boolean(moi));
+
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const lien = (href, texte) => el('a', { href, 'aria-current': page === href ? 'page' : null }, texte);
+
+  const liens = [lien('index.html', 'Rechercher')];
+  if (moi) liens.push(lien('mes-visites.html', 'Mes visites'));
+  if (moi && moi.role === 'admin') liens.push(lien('gestion.html', 'Gestion'));
+  if (moi) {
+    liens.push(el('button', { type: 'button', class: 'lien-nav', onclick: seDeconnecter, title: `Connecté : ${moi.email}` }, 'Déconnexion'));
+  } else {
+    liens.push(el('a', { href: `connexion.html?retour=${adresseRetour()}`, 'aria-current': page === 'connexion.html' ? 'page' : null }, 'Connexion'));
+  }
+  nav.replaceChildren(...liens);
+}
+
+document.addEventListener('DOMContentLoaded', construireNavigation);

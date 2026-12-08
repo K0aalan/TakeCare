@@ -20,6 +20,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -308,3 +309,74 @@ h1, h2, h3, .titre {
 .liste-points li::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: 7px; background: var(--rouge); }
 .liste-sources { margin: 0; padding-left: 20px; font-size: 15px; overflow-wrap: anywhere; }
 .probleme a, .liste-sources a { font-weight: 600; }
+
+/* ---------- Comptes ---------- */
+
+.entete nav .lien-nav {
+  font-family: var(--titre); text-transform: uppercase; letter-spacing: 1px; font-size: 14px;
+  color: var(--creme); background: none; border: 0; border-bottom: 4px solid transparent;
+  padding: 12px 14px; min-height: 44px; cursor: pointer;
+}
+.entete nav .lien-nav:hover { background: var(--rouge); color: var(--noir); }
+body:not(.est-admin) [data-admin] { display: none !important; }
+body:not(.est-connecte) [data-connecte] { display: none !important; }
+body.est-connecte [data-anonyme] { display: none !important; }
+
+.onglets { display: flex; border: var(--bord); }
+.onglets button {
+  flex: 1; min-height: 52px; font-family: var(--titre); text-transform: uppercase; letter-spacing: 1px; font-size: 14px;
+  border: 0; background: var(--papier); color: var(--noir); cursor: pointer;
+}
+.onglets button[aria-selected="true"] { background: var(--noir); color: var(--creme); }
+
+/* ---------- Check-list : OK / défaut ---------- */
+
+.point-ligne {
+  display: flex; flex-direction: column; gap: 10px;
+  border: var(--bord); background: var(--papier); padding: 14px;
+}
+.point-ligne.ok { background: #E4EBD9; }
+.point-ligne.defaut { background: #F6D5D1; }
+.point-ligne .libelle { font-weight: 700; line-height: 1.3; }
+.point-ligne .conseil { font-size: 15px; line-height: 1.4; }
+.choix { display: flex; gap: 8px; }
+.choix button {
+  flex: 1; min-height: 44px; font-family: var(--titre); text-transform: uppercase; letter-spacing: 1px; font-size: 13px;
+  border: 3px solid var(--noir); background: var(--papier); color: var(--noir); cursor: pointer;
+}
+.choix button.choix-ok[aria-pressed="true"] { background: var(--noir); color: var(--creme); }
+.choix button.choix-defaut[aria-pressed="true"] { background: var(--rouge); color: var(--noir); }
+.statut-sauvegarde { font-size: 14px; color: var(--gris); min-height: 1.5em; margin: 0; }
+
+/* ---------- Mes visites et comparaison ---------- */
+
+.carte-visite { display: flex; flex-direction: column; gap: 10px; }
+.carte-visite.choisie { box-shadow: 8px 8px 0 var(--rouge); }
+.carte-visite h3 { font-size: 20px; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.chiffres strong { font-family: var(--titre); font-weight: 400; }
+.case-comparer { display: flex; align-items: center; gap: 10px; font-weight: 700; min-height: 44px; cursor: pointer; }
+.case-comparer input { width: 24px; height: 24px; accent-color: var(--rouge); }
+.barre-comparer {
+  position: sticky; bottom: 0; z-index: 10; background: var(--noir); color: var(--creme);
+  border-top: 4px solid var(--rouge); padding: 12px clamp(16px, 4vw, 48px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.barre-comparer .bouton { border-color: var(--creme); }
+
+.tableau-comparaison { width: 100%; border-collapse: collapse; background: var(--papier); min-width: 560px; }
+.tableau-comparaison th, .tableau-comparaison td { border: 3px solid var(--noir); padding: 10px 12px; text-align: left; vertical-align: top; }
+.tableau-comparaison thead th { background: var(--noir); color: var(--creme); font-family: var(--titre); font-weight: 400; text-transform: uppercase; font-size: 14px; }
+.tableau-comparaison tbody th { font-weight: 700; width: 30%; }
+.tableau-comparaison .etat-ok { background: #E4EBD9; }
+.tableau-comparaison .etat-defaut { background: #F6D5D1; font-weight: 700; }
+.defilement { overflow-x: auto; border: var(--bord); }
+.defilement .tableau-comparaison th, .defilement .tableau-comparaison td { border-width: 2px; }
+
+@media (max-width: 899px) {
+  .suivi .avancement .statut-sauvegarde { grid-column: 1 / -1; font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .entete nav { width: 100%; justify-content: space-between; }
+  .entete nav a, .entete nav .lien-nav { padding: 10px 6px; font-size: 12px; }
+}
