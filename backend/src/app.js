@@ -1,5 +1,6 @@
 const path = require('node:path');
 const express = require('express');
+const { vehiculesRouter } = require('./routes/vehicules');
 
 /**
  * Construit l'application Express à partir d'une connexion à la base.
@@ -13,6 +14,9 @@ function createApp(db) {
   app.get('/api/health', (req, res) => {
     res.json({ statut: 'ok' });
   });
+
+  // Routes de l'API
+  app.use('/api/vehicules', vehiculesRouter(db));
 
   // Fichiers statiques : l'interface (frontend) et le logo (assets).
   const racine = path.join(__dirname, '..', '..');
