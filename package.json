@@ -4,10 +4,10 @@
   "description": "Take Care : l'assistant d'achat de voiture d'occasion. Ce fichier permet de tout lancer depuis la racine du projet.",
   "private": true,
   "scripts": {
-    "postinstall": "npm install --prefix backend",
-    "start": "npm start --prefix backend",
-    "test": "npm test --prefix backend",
-    "admin": "npm run admin --prefix backend --"
+    "postinstall": "node backend/scripts/installer.js",
+    "start": "node --disable-warning=ExperimentalWarning backend/src/server.js",
+    "test": "cd backend && npm test",
+    "admin": "node --disable-warning=ExperimentalWarning backend/scripts/admin.js"
   },
   "engines": {
     "node": ">=22.13"
