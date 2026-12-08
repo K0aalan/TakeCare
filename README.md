@@ -30,10 +30,10 @@ Une page **Gestion** permet d'ajouter, modifier et supprimer les véhicules et l
 
 ### Prérequis
 
-- [Node.js](https://nodejs.org/) **version 22 ou plus** (vérifier avec `node -v`). npm est installé avec Node.js.
+- [Node.js](https://nodejs.org/) **version 22.13 ou plus** (vérifier avec `node -v`). npm est installé avec Node.js.
 - Git.
 
-Aucune base de données à installer : SQLite est un simple fichier créé automatiquement.
+Aucune base de données à installer : le projet utilise le module SQLite intégré à Node.js (`node:sqlite`), et la base est un simple fichier créé automatiquement. La seule dépendance installée par npm est Express.
 
 ### Lancer le projet
 
@@ -178,7 +178,7 @@ Les cases cochées de la check-list sont gardées dans le navigateur (`localStor
 **Erreurs de Claude que nous avons dû corriger**
 
 - **Script de test incorrect** : Claude avait écrit `"test": "node --test test/"`. Avec Node.js 22, passer un dossier à `--test` le fait échouer. Corrigé en `"test": "node --test"`, qui trouve seul les fichiers `*.test.js`.
-- **Version de Node.js** : Claude avait indiqué Node.js 20 minimum, alors que la version de `better-sqlite3` choisie exige Node.js 22. Corrigé dans `package.json` et dans ce README.
+- **Dépendance difficile à installer** : Claude avait choisi `better-sqlite3`, en indiquant d'abord Node.js 20 minimum alors que cette version exige Node.js 22. Surtout, c'est un module natif : sur une machine sans outils de compilation, ou derrière un réseau filtré, `npm install` échoue. En testant une installation propre (`npm ci`), nous avons eu cette erreur. Nous l'avons remplacé par le module `node:sqlite` intégré à Node.js : plus rien à compiler.
 - **Informations à vérifier** : Claude peut présenter des seuils de kilométrage ou des pannes comme des faits. Nous les avons signalés comme *données d'exemple*, dans l'application et ici.
 
 ---
