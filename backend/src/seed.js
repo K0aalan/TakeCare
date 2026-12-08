@@ -213,11 +213,12 @@ function importerVehicules(db) {
         points_forts: lignes(v.points_forts), justification_seuils: v.justification_seuils || '',
         sources: lignes(v.sources)
       };
-      const existant = trouver.get(valeurs);
+      const existant = trouver.get({ marque: v.marque, modele: v.modele, motorisation: v.motorisation });
       let id;
       if (existant) {
         id = existant.id;
-        mettreAJour.run({ ...valeurs, id });
+        const { marque, modele, motorisation, ...champs } = valeurs;
+        mettreAJour.run({ ...champs, id });
         viderProblemes.run(id);
         misAJour += 1;
       } else {
