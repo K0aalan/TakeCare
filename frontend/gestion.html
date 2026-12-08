@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Gérer les véhicules</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+        <a href="gestion.html" aria-current="page">Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="section" style="gap:16px">
+      <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Gérer<br>les véhicules</h1>
+      <p style="margin:0;max-width:720px">Ajoute, modifie ou supprime les véhicules, leurs seuils de kilométrage et leurs problèmes connus. Tout est enregistré dans la base de données.</p>
+      <div id="message" class="message" role="status" hidden></div>
+    </div>
+
+    <div class="colonnes" style="margin-top:32px">
+      <!-- Liste des véhicules (READ, DELETE) -->
+      <section class="principal" aria-labelledby="titre-liste" style="gap:16px">
+        <div class="actions" style="align-items:flex-end;justify-content:space-between">
+          <h2 id="titre-liste" style="font-size:28px">Véhicules (<span id="nb">0</span>)</h2>
+          <button id="nouveau" class="bouton" type="button">+ Ajouter un véhicule</button>
+        </div>
+        <div class="champ">
+          <label for="filtre">Rechercher dans la liste</label>
+          <input id="filtre" type="search" placeholder="Ex. Golf, diesel, Peugeot…" autocomplete="off">
+        </div>
+        <div id="liste" class="liste-vehicules"></div>
+      </section>
+
+      <!-- Formulaires (CREATE, UPDATE) -->
+      <aside class="cote" aria-label="Édition" style="flex-basis:380px">
+        <form id="form-vehicule" class="carte ombre-rouge pile" novalidate>
+          <h2 id="titre-form" style="font-size:22px">Ajouter un véhicule</h2>
+          <input type="hidden" id="v-id">
+          <div class="champ"><label for="v-marque">Marque</label><input id="v-marque" required maxlength="60"></div>
+          <div class="champ"><label for="v-modele">Modèle</label><input id="v-modele" required maxlength="60"></div>
+          <div class="champ"><label for="v-motorisation">Motorisation</label><input id="v-motorisation" required maxlength="60" placeholder="Ex. 1.6 TDI 110"></div>
+          <div class="champ">
+            <label for="v-carburant">Carburant</label>
+            <select id="v-carburant">
+              <option value="essence">Essence</option>
+              <option value="diesel">Diesel</option>
+              <option value="hybride">Hybride</option>
+              <option value="electrique">Électrique</option>
+              <option value="gpl">GPL</option>
+            </select>
+          </div>
+          <div class="grille" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="champ"><label for="v-debut">Année début</label><input id="v-debut" inputmode="numeric" required></div>
+            <div class="champ"><label for="v-fin">Année fin</label><input id="v-fin" inputmode="numeric" placeholder="Vide si en cours"></div>
+          </div>
+          <div class="champ"><label for="v-km1">« Bonne idée » jusqu'à (km)</label><input id="v-km1" inputmode="numeric" required></div>
+          <div class="champ"><label for="v-km2">« OK » jusqu'à (km)</label><input id="v-km2" inputmode="numeric" required></div>
+          <div class="champ"><label for="v-description">Description</label><textarea id="v-description" maxlength="500"></textarea></div>
+          <div id="erreur-vehicule" class="message erreur" role="alert" hidden></div>
+          <div class="actions">
+            <button class="bouton" type="submit" id="enregistrer">Ajouter</button>
+            <button class="bouton secondaire" type="button" id="annuler">Annuler</button>
+          </div>
+        </form>
+
+        <section id="bloc-problemes" class="carte pile" aria-labelledby="titre-problemes" hidden>
+          <h2 id="titre-problemes" style="font-size:22px">Problèmes connus</h2>
+          <div id="liste-problemes" class="pile" style="gap:12px"></div>
+          <form id="form-probleme" class="pile" novalidate style="border-top:var(--bord);padding-top:16px">
+            <h3 id="titre-form-probleme" style="font-size:18px">Ajouter un problème</h3>
+            <input type="hidden" id="p-id">
+            <div class="champ"><label for="p-titre">Titre</label><input id="p-titre" required maxlength="120"></div>
+            <div class="champ">
+              <label for="p-gravite">Gravité</label>
+              <select id="p-gravite">
+                <option value="haute">Haute</option>
+                <option value="moyenne" selected>Moyenne</option>
+                <option value="faible">Faible</option>
+              </select>
+            </div>
+            <div class="champ"><label for="p-km">Apparaît vers (km)</label><input id="p-km" inputmode="numeric" placeholder="Facultatif"></div>
+            <div class="champ"><label for="p-description">Description</label><textarea id="p-description" maxlength="500"></textarea></div>
+            <div id="erreur-probleme" class="message erreur" role="alert" hidden></div>
+            <div class="actions">
+              <button class="bouton noir" type="submit" id="enregistrer-probleme">Ajouter le problème</button>
+              <button class="bouton secondaire" type="button" id="annuler-probleme" hidden>Annuler</button>
+            </div>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Les modifications sont enregistrées dans la base SQLite.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/gestion.js"></script>
+</body>
+</html>
