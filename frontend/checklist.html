@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Check-list de visite</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+        <a href="gestion.html">Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="section" style="gap:16px">
+      <a id="retour" href="index.html" style="font-weight:700">← Retour</a>
+      <h1 style="font-size:clamp(36px,6vw,72px);line-height:0.95">Check-list<br>de visite</h1>
+      <p id="sous-titre" style="margin:0;font-weight:700"></p>
+      <p style="margin:0;max-width:720px"><span class="pastille rouge">Éliminatoire</span> Si ce point est mauvais ou refusé par le vendeur, n'achète pas.</p>
+      <div id="message" class="message erreur" role="alert" hidden></div>
+    </div>
+
+    <div class="colonnes" style="margin-top:32px">
+      <!-- Placé avant la liste : en haut et collant sur mobile, à droite sur grand écran. -->
+      <aside class="cote suivi" aria-label="Avancement">
+        <div class="avancement">
+          <span class="legende masque-mobile" style="color:var(--gris)">Avancement</span>
+          <div class="compte"><span id="faits">0</span><small> / <span id="total">0</span></small></div>
+          <div class="barre" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" id="barre"><div></div></div>
+          <p id="reste" style="margin:0"></p>
+          <button class="bouton secondaire petit masque-mobile reinitialiser" type="button">Tout décocher</button>
+        </div>
+        <p class="masque-mobile" style="margin:0;font-size:15px">Tes cases cochées sont gardées dans ce navigateur, pour reprendre la visite plus tard.</p>
+      </aside>
+      <div class="principal" style="gap:36px">
+        <div id="liste" class="pile" style="gap:36px"></div>
+        <p class="seulement-mobile" style="margin:0;font-size:15px">Tes cases cochées sont gardées dans ce navigateur.</p>
+        <button class="bouton secondaire seulement-mobile reinitialiser" type="button">Tout décocher</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Check-list indicative : en cas de doute, fais appel à un professionnel.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/checklist.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Vérifie avant d'acheter</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Rechercher</a>
+        <a href="gestion.html">Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bandeau">
+      <div class="conteneur">
+        <span class="etiquette-noire">Achat de voiture d'occasion</span>
+        <h1>Vérifie<br>avant d'acheter.</h1>
+        <p class="accroche">Choisis la voiture de l'annonce : Take Care te donne le verdict selon son kilométrage, ses problèmes connus et la check-list à cocher pendant la visite.</p>
+
+        <form id="recherche" class="carte ombre pile" novalidate>
+          <h2 style="font-size:22px">Quelle voiture regardes-tu ?</h2>
+          <div class="grille">
+            <div class="champ">
+              <label for="marque">Marque</label>
+              <select id="marque" required></select>
+            </div>
+            <div class="champ">
+              <label for="vehicule">Modèle et motorisation</label>
+              <select id="vehicule" required></select>
+            </div>
+            <div class="champ">
+              <label for="km">Kilométrage</label>
+              <input id="km" inputmode="numeric" autocomplete="off" placeholder="Ex. 120 000" required>
+            </div>
+          </div>
+          <div id="message" class="message erreur" role="alert" hidden></div>
+          <div class="actions">
+            <button class="bouton" type="submit">Obtenir le verdict <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="conteneur">
+      <section id="resultat" class="section" aria-live="polite" hidden></section>
+
+      <section class="section" aria-labelledby="titre-seuils">
+        <h2 id="titre-seuils">Des seuils propres à chaque modèle</h2>
+        <p style="margin:0;max-width:720px">Une motorisation endurante reste une bonne affaire plus longtemps qu'une autre. Les trois verdicts s'adaptent donc au véhicule choisi.</p>
+        <p id="nom-seuils" style="margin:0;font-weight:700"></p>
+        <div id="seuils"></div>
+      </section>
+
+      <section class="section" aria-labelledby="titre-etapes">
+        <h2 id="titre-etapes">Comment ça marche</h2>
+        <div class="grille-large">
+          <div class="carte pile">
+            <span class="numero">01</span>
+            <h3>Choisis le véhicule</h3>
+            <p style="margin:0">Marque, modèle, motorisation et kilométrage de l'annonce.</p>
+          </div>
+          <div class="carte pile">
+            <span class="numero">02</span>
+            <h3>Lis le verdict</h3>
+            <p style="margin:0">Bonne idée, OK ou mauvaise idée, avec les problèmes connus du modèle.</p>
+          </div>
+          <div class="carte pile">
+            <span class="numero">03</span>
+            <h3>Coche pendant la visite</h3>
+            <p style="margin:0">Plus de cent points à vérifier, adaptés au carburant du véhicule.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Données d'exemple : les seuils et problèmes affichés sont à vérifier.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/accueil.js"></script>
+</body>
+</html>
