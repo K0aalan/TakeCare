@@ -1,0 +1,19 @@
+{
+  "name": "takecare-backend",
+  "version": "1.0.0",
+  "description": "API et base de données de Take Care, l'assistant d'achat de voiture d'occasion",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.1.0"
+  }
+}
