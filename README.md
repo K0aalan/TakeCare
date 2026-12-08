@@ -232,6 +232,7 @@ Les cases cochées de la check-list sont gardées dans le navigateur (`localStor
 
 - **Script de test incorrect** : Claude avait écrit `"test": "node --test test/"`. Avec Node.js 22, passer un dossier à `--test` le fait échouer. Corrigé en `"test": "node --test"`, qui trouve seul les fichiers `*.test.js`.
 - **Dépendance difficile à installer** : Claude avait choisi `better-sqlite3`, en indiquant d'abord Node.js 20 minimum alors que cette version exige Node.js 22. Surtout, c'est un module natif : sur une machine sans outils de compilation, ou derrière un réseau filtré, `npm install` échoue. En testant une installation propre (`npm ci`), nous avons eu cette erreur. Nous l'avons remplacé par le module `node:sqlite` intégré à Node.js : plus rien à compiler.
+- **Installation en boucle sous Windows** : pour tout installer depuis la racine, Claude avait écrit `"postinstall": "npm install --prefix backend"`. Sous Linux, cela fonctionnait. Sous Windows, cette commande relançait l'installation de la racine, qui la relançait à son tour, en boucle, jusqu'à l'erreur « 'npm' n'est pas reconnu ». Corrigé par un petit script (`backend/scripts/installer.js`) qui lance npm directement dans le dossier `backend`, avec une protection contre toute relance.
 - **Informations à vérifier** : Claude peut présenter des seuils de kilométrage ou des pannes comme des faits. Nous les avons signalés comme *données d'exemple*, dans l'application et ici.
 
 ---
