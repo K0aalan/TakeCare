@@ -232,6 +232,22 @@ $('filtre').addEventListener('input', afficherListe);
 formVehicule.addEventListener('submit', enregistrerVehicule);
 formProbleme.addEventListener('submit', enregistrerProbleme);
 
-chargerVehicules()
-  .then(() => { if (parametre('id')) editer(Number(parametre('id'))); })
-  .catch((e) => afficherMessage(zoneMessage, e.message, 'erreur'));
+// La page est réservée aux administrateurs (le serveur refuse de toute façon
+// les modifications venant d'un autre compte).
+utilisateurCourant.then((moi) => {
+  if (!moi) {
+    zoneMessage.replaceChildren('Cette page est réservée aux administrateurs. ',
+      el('a', { href: `connexion.html?retour=${adresseRetour()}` }, 'Se connecter'));
+    zoneMessage.className = 'message';
+    zoneMessage.hidden = false;
+    return;
+  }
+  if (moi.role !== 'admin') {
+    afficherMessage(zoneMessage, 'Ton compte n\'a pas les droits d\'administrateur : tu peux consulter les véhicules, pas les modifier.', 'erreur');
+    return;
+  }
+  $('espace-gestion').hidden = false;
+  chargerVehicules()
+    .then(() => { if (parametre('id')) editer(Number(parametre('id'))); })
+    .catch((e) => afficherMessage(zoneMessage, e.message, 'erreur'));
+});
