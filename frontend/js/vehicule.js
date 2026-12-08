@@ -9,14 +9,46 @@ const GRAVITE = {
   faible: { texte: 'Gravité faible', classe: 'pastille contour' }
 };
 
+/** Lien vers une source externe, seulement pour les adresses http(s). */
+function lienSource(url, texte) {
+  if (!/^https?:\/\//i.test(url || '')) return null;
+  let site = url;
+  try { site = new URL(url).hostname.replace(/^www\./, ''); } catch { /* adresse affichée telle quelle */ }
+  return el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, texte || site);
+}
+
 function carteProbleme(p) {
   const g = GRAVITE[p.gravite];
+  const details = [
+    p.km_apparition ? `Apparaît souvent vers ${formaterKm(p.km_apparition)} km` : null,
+    p.annees_concernees ? `Années concernées : ${p.annees_concernees}` : null
+  ].filter(Boolean);
   return el('article', { class: 'carte probleme' },
     el('span', { class: g.classe }, g.texte),
     el('h3', {}, p.titre),
     p.description ? el('p', {}, p.description) : null,
-    p.km_apparition ? el('p', { style: 'font-size:15px' }, `Apparaît souvent vers ${formaterKm(p.km_apparition)} km.`) : null
+    details.length ? el('p', { style: 'font-size:15px' }, details.join(' · ') + '.') : null,
+    p.source ? el('p', { style: 'font-size:15px' }, 'Source : ', lienSource(p.source)) : null
   );
+}
+
+function ficheTechnique(v) {
+  const lignes = [
+    ['Motorisation', v.motorisation],
+    ['Puissance', v.puissance_ch ? `${v.puissance_ch} ch` : null],
+    ['Carburant', NOMS_CARBURANT[v.carburant]],
+    ['Boîte', v.boite],
+    ['Distribution', v.distribution],
+    ['Production', periode(v)]
+  ].filter(([, valeur]) => valeur);
+  return el('section', { class: 'carte pile', 'aria-labelledby': 'titre-technique' },
+    el('h2', { id: 'titre-technique', style: 'font-size:20px' }, 'Fiche technique'),
+    el('dl', { class: 'fiche-technique' }, lignes.map(([nom, valeur]) => [el('dt', {}, nom), el('dd', {}, valeur)]))
+  );
+}
+
+function enListe(texte) {
+  return (texte || '').split('\n').map((l) => l.trim()).filter(Boolean);
 }
 
 async function demarrer() {
@@ -48,14 +80,30 @@ async function demarrer() {
               el('h2', { style: 'font-size:26px' }, 'Seuils de ce modèle'),
               echelleVerdict(v, null)
             ),
+          v.justification_seuils
+            ? el('p', { style: 'margin:0' }, el('strong', {}, 'Pourquoi ces seuils ? '), v.justification_seuils)
+            : null,
+          enListe(v.points_forts).length
+            ? el('section', { class: 'pile', 'aria-labelledby': 'titre-forts' },
+              el('h2', { id: 'titre-forts', style: 'font-size:clamp(26px,3.5vw,38px)' }, 'Points forts'),
+              el('ul', { class: 'liste-points' }, enListe(v.points_forts).map((f) => el('li', {}, f)))
+            )
+            : null,
           el('section', { class: 'pile', 'aria-labelledby': 'titre-problemes' },
             el('h2', { id: 'titre-problemes', style: 'font-size:clamp(26px,3.5vw,38px)' }, 'Problèmes connus'),
             v.problemes.length
               ? v.problemes.map(carteProbleme)
               : el('p', { class: 'vide' }, 'Aucun problème connu enregistré pour ce véhicule.')
-          )
+          ),
+          enListe(v.sources).length
+            ? el('section', { class: 'pile', 'aria-labelledby': 'titre-sources' },
+              el('h2', { id: 'titre-sources', style: 'font-size:22px' }, 'Sources consultées'),
+              el('ul', { class: 'liste-sources' }, enListe(v.sources).map((u) => el('li', {}, lienSource(u, u))))
+            )
+            : null
         ),
         el('aside', { class: 'cote', 'aria-label': 'Ta visite' },
+          ficheTechnique(v),
           el('div', { class: 'encart-noir' },
             el('h2', { style: 'font-size:24px' }, 'Ta visite'),
             el('p', { style: 'margin:0' }, `La check-list est adaptée à un véhicule ${NOMS_CARBURANT[v.carburant].toLowerCase()}.`),

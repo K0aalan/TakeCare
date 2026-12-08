@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "note": "Données d'exemple provisoires, remplacées par la version sourcée.",
+  "vehicules": [
+    {
+      "marque": "Renault",
+      "modele": "Clio IV",
+      "motorisation": "1.5 dCi 90",
+      "carburant": "diesel",
+      "annee_debut": 2012,
+      "annee_fin": 2019,
+      "km_bonne_idee": 100000,
+      "km_ok": 180000,
+      "description": "Citadine diesel très répandue sur le marché de l'occasion.",
+      "problemes": [
+        {
+          "titre": "Vanne EGR et filtre à particules encrassés",
+          "gravite": "moyenne",
+          "km_apparition": 100000,
+          "description": "Surtout après beaucoup de trajets courts en ville. Voyant moteur ou perte de puissance."
+        },
+        {
+          "titre": "Embrayage fatigué",
+          "gravite": "moyenne",
+          "km_apparition": 120000,
+          "description": "Patinage ou point dur. À tester en côte pendant l'essai."
+        },
+        {
+          "titre": "Écran multimédia lent",
+          "gravite": "faible",
+          "km_apparition": null,
+          "description": "Lenteurs ou redémarrages de l'écran. Teste toutes les fonctions."
+        }
+      ]
+    },
+    {
+      "marque": "Renault",
+      "modele": "Mégane III",
+      "motorisation": "1.5 dCi 110",
+      "carburant": "diesel",
+      "annee_debut": 2008,
+      "annee_fin": 2016,
+      "km_bonne_idee": 100000,
+      "km_ok": 170000,
+      "description": "Compacte diesel, souvent utilisée pour de longs trajets.",
+      "problemes": [
+        {
+          "titre": "Volant moteur bimasse",
+          "gravite": "moyenne",
+          "km_apparition": 130000,
+          "description": "Claquements au ralenti ou vibrations à l'arrêt du moteur."
+        },
+        {
+          "titre": "Vanne EGR encrassée",
+          "gravite": "moyenne",
+          "km_apparition": 100000,
+          "description": "Trous à l'accélération et voyant moteur."
+        }
+      ]
+    },
+    {
+      "marque": "Renault",
+      "modele": "Captur",
+      "motorisation": "0.9 TCe 90",
+      "carburant": "essence",
+      "annee_debut": 2013,
+      "annee_fin": 2019,
+      "km_bonne_idee": 90000,
+      "km_ok": 150000,
+      "description": "Petit SUV essence turbo.",
+      "problemes": [
+        {
+          "titre": "Consommation d'huile à surveiller",
+          "gravite": "moyenne",
+          "km_apparition": 80000,
+          "description": "Demande si le vendeur rajoute de l'huile entre deux vidanges."
+        }
+      ]
+    },
+    {
+      "marque": "Peugeot",
+      "modele": "208",
+      "motorisation": "1.2 PureTech 82",
+      "carburant": "essence",
+      "annee_debut": 2012,
+      "annee_fin": 2019,
+      "km_bonne_idee": 80000,
+      "km_ok": 140000,
+      "description": "Citadine essence trois cylindres.",
+      "problemes": [
+        {
+          "titre": "Courroie de distribution qui se dégrade",
+          "gravite": "haute",
+          "km_apparition": 60000,
+          "description": "La courroie baigne dans l'huile et peut se désagréger. Exige la preuve de son remplacement."
+        },
+        {
+          "titre": "Consommation d'huile",
+          "gravite": "haute",
+          "km_apparition": 60000,
+          "description": "Contrôle le niveau d'huile et demande l'historique des appoints."
+        }
+      ]
+    },
+    {
+      "marque": "Peugeot",
+      "modele": "308 II",
+      "motorisation": "1.6 BlueHDi 120",
+      "carburant": "diesel",
+      "annee_debut": 2013,
+      "annee_fin": 2021,
+      "km_bonne_idee": 110000,
+      "km_ok": 190000,
+      "description": "Compacte diesel avec système AdBlue.",
+      "problemes": [
+        {
+          "titre": "Système AdBlue défaillant",
+          "gravite": "haute",
+          "km_apparition": 80000,
+          "description": "Message d'alerte AdBlue ou compte à rebours avant non-démarrage. Réparation coûteuse."
+        },
+        {
+          "titre": "Filtre à particules",
+          "gravite": "moyenne",
+          "km_apparition": 120000,
+          "description": "À surveiller si la voiture a surtout roulé en ville."
+        }
+      ]
+    },
+    {
+      "marque": "Volkswagen",
+      "modele": "Golf VII",
+      "motorisation": "1.6 TDI 110",
+      "carburant": "diesel",
+      "annee_debut": 2012,
+      "annee_fin": 2019,
+      "km_bonne_idee": 130000,
+      "km_ok": 230000,
+      "description": "Compacte diesel réputée endurante.",
+      "problemes": [
+        {
+          "titre": "Boîte DSG à 7 rapports (si équipée)",
+          "gravite": "haute",
+          "km_apparition": 100000,
+          "description": "À-coups à basse vitesse. Demande les factures d'entretien de la boîte."
+        },
+        {
+          "titre": "Vanne EGR",
+          "gravite": "moyenne",
+          "km_apparition": 150000,
+          "description": "Perte de puissance et voyant moteur."
+        }
+      ]
+    },
+    {
+      "marque": "Volkswagen",
+      "modele": "Polo VI",
+      "motorisation": "1.0 TSI 95",
+      "carburant": "essence",
+      "annee_debut": 2017,
+      "annee_fin": 2024,
+      "km_bonne_idee": 110000,
+      "km_ok": 200000,
+      "description": "Citadine essence turbo.",
+      "problemes": [
+        {
+          "titre": "Fuite de pompe à eau",
+          "gravite": "moyenne",
+          "km_apparition": 80000,
+          "description": "Traces de liquide de refroidissement côté moteur et niveau qui baisse."
+        },
+        {
+          "titre": "Boîte DSG à 7 rapports (si équipée)",
+          "gravite": "moyenne",
+          "km_apparition": 100000,
+          "description": "Teste en circulation lente et en côte."
+        }
+      ]
+    },
+    {
+      "marque": "Volkswagen",
+      "modele": "Passat B8",
+      "motorisation": "2.0 TDI 150",
+      "carburant": "diesel",
+      "annee_debut": 2014,
+      "annee_fin": 2023,
+      "km_bonne_idee": 150000,
+      "km_ok": 250000,
+      "description": "Grande routière diesel, souvent à fort kilométrage.",
+      "problemes": [
+        {
+          "titre": "Filtre à particules et AdBlue",
+          "gravite": "moyenne",
+          "km_apparition": 150000,
+          "description": "Vérifie les voyants et l'historique d'entretien."
+        }
+      ]
+    },
+    {
+      "marque": "Citroën",
+      "modele": "C3 III",
+      "motorisation": "1.2 PureTech 82",
+      "carburant": "essence",
+      "annee_debut": 2016,
+      "annee_fin": 2024,
+      "km_bonne_idee": 80000,
+      "km_ok": 140000,
+      "description": "Citadine essence trois cylindres.",
+      "problemes": [
+        {
+          "titre": "Courroie de distribution qui se dégrade",
+          "gravite": "haute",
+          "km_apparition": 60000,
+          "description": "Même moteur que la Peugeot 208 1.2 PureTech. Exige la preuve du remplacement."
+        }
+      ]
+    },
+    {
+      "marque": "Toyota",
+      "modele": "Yaris III",
+      "motorisation": "1.5 Hybride 100",
+      "carburant": "hybride",
+      "annee_debut": 2012,
+      "annee_fin": 2020,
+      "km_bonne_idee": 150000,
+      "km_ok": 250000,
+      "description": "Citadine hybride non rechargeable.",
+      "problemes": [
+        {
+          "titre": "Batterie 12 V qui se décharge",
+          "gravite": "faible",
+          "km_apparition": null,
+          "description": "Après une longue immobilisation, la petite batterie peut empêcher le démarrage."
+        }
+      ]
+    }
+  ]
+}

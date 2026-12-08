@@ -63,7 +63,15 @@
           </div>
           <div class="champ"><label for="v-km1">« Bonne idée » jusqu'à (km)</label><input id="v-km1" inputmode="numeric" required></div>
           <div class="champ"><label for="v-km2">« OK » jusqu'à (km)</label><input id="v-km2" inputmode="numeric" required></div>
+          <div class="champ"><label for="v-justification">Pourquoi ces seuils ?</label><textarea id="v-justification" maxlength="500"></textarea></div>
+          <div class="grille" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="champ"><label for="v-puissance">Puissance (ch)</label><input id="v-puissance" inputmode="numeric" placeholder="Facultatif"></div>
+            <div class="champ"><label for="v-boite">Boîte</label><input id="v-boite" maxlength="80" placeholder="Ex. Manuelle 5"></div>
+          </div>
+          <div class="champ"><label for="v-distribution">Distribution</label><input id="v-distribution" maxlength="200" placeholder="Ex. Courroie, tous les 120 000 km"></div>
           <div class="champ"><label for="v-description">Description</label><textarea id="v-description" maxlength="500"></textarea></div>
+          <div class="champ"><label for="v-forts">Points forts (un par ligne)</label><textarea id="v-forts" maxlength="1000"></textarea></div>
+          <div class="champ"><label for="v-sources">Sources (une adresse web par ligne)</label><textarea id="v-sources" maxlength="3000" placeholder="https://…"></textarea></div>
           <div id="erreur-vehicule" class="message erreur" role="alert" hidden></div>
           <div class="actions">
             <button class="bouton" type="submit" id="enregistrer">Ajouter</button>
@@ -86,7 +94,11 @@
                 <option value="faible">Faible</option>
               </select>
             </div>
-            <div class="champ"><label for="p-km">Apparaît vers (km)</label><input id="p-km" inputmode="numeric" placeholder="Facultatif"></div>
+            <div class="grille" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="champ"><label for="p-km">Apparaît vers (km)</label><input id="p-km" inputmode="numeric" placeholder="Facultatif"></div>
+              <div class="champ"><label for="p-annees">Années</label><input id="p-annees" maxlength="40" placeholder="Ex. 2012-2015"></div>
+            </div>
+            <div class="champ"><label for="p-source">Source (adresse web)</label><input id="p-source" type="url" maxlength="500" placeholder="https://…"></div>
             <div class="champ"><label for="p-description">Description</label><textarea id="p-description" maxlength="500"></textarea></div>
             <div id="erreur-probleme" class="message erreur" role="alert" hidden></div>
             <div class="actions">

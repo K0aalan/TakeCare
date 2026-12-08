@@ -1,102 +1,18 @@
 /**
- * Données d'exemple insérées au premier lancement (quand les tables sont vides).
+ * Données insérées ou mises à jour au démarrage.
  *
- * ATTENTION : les seuils de kilométrage et les problèmes ci-dessous servent à
- * démontrer l'application. Ils ne constituent pas un avis d'expert et doivent
- * être vérifiés avant tout usage réel.
+ * - La check-list est insérée quand sa table est vide.
+ * - Les véhicules viennent de donnees/vehicules.json. Ce fichier a un numéro de
+ *   version : quand il augmente, les véhicules du fichier sont ajoutés à la base,
+ *   ou mis à jour s'ils existent déjà (même marque, modèle et motorisation).
+ *   Les véhicules ajoutés à la main dans l'application ne sont jamais supprimés.
+ *
+ * Les seuils de kilométrage sont une estimation Take Care, justifiée pour chaque
+ * véhicule ; les problèmes connus citent leur source.
  */
 
 const { transaction } = require('./db');
-
-const VEHICULES = [
-  {
-    marque: 'Renault', modele: 'Clio IV', motorisation: '1.5 dCi 90', carburant: 'diesel',
-    annee_debut: 2012, annee_fin: 2019, km_bonne_idee: 100000, km_ok: 180000,
-    description: 'Citadine diesel très répandue sur le marché de l\'occasion.',
-    problemes: [
-      { titre: 'Vanne EGR et filtre à particules encrassés', gravite: 'moyenne', km_apparition: 100000, description: 'Surtout après beaucoup de trajets courts en ville. Voyant moteur ou perte de puissance.' },
-      { titre: 'Embrayage fatigué', gravite: 'moyenne', km_apparition: 120000, description: 'Patinage ou point dur. À tester en côte pendant l\'essai.' },
-      { titre: 'Écran multimédia lent', gravite: 'faible', km_apparition: null, description: 'Lenteurs ou redémarrages de l\'écran. Teste toutes les fonctions.' }
-    ]
-  },
-  {
-    marque: 'Renault', modele: 'Mégane III', motorisation: '1.5 dCi 110', carburant: 'diesel',
-    annee_debut: 2008, annee_fin: 2016, km_bonne_idee: 100000, km_ok: 170000,
-    description: 'Compacte diesel, souvent utilisée pour de longs trajets.',
-    problemes: [
-      { titre: 'Volant moteur bimasse', gravite: 'moyenne', km_apparition: 130000, description: 'Claquements au ralenti ou vibrations à l\'arrêt du moteur.' },
-      { titre: 'Vanne EGR encrassée', gravite: 'moyenne', km_apparition: 100000, description: 'Trous à l\'accélération et voyant moteur.' }
-    ]
-  },
-  {
-    marque: 'Renault', modele: 'Captur', motorisation: '0.9 TCe 90', carburant: 'essence',
-    annee_debut: 2013, annee_fin: 2019, km_bonne_idee: 90000, km_ok: 150000,
-    description: 'Petit SUV essence turbo.',
-    problemes: [
-      { titre: 'Consommation d\'huile à surveiller', gravite: 'moyenne', km_apparition: 80000, description: 'Demande si le vendeur rajoute de l\'huile entre deux vidanges.' }
-    ]
-  },
-  {
-    marque: 'Peugeot', modele: '208', motorisation: '1.2 PureTech 82', carburant: 'essence',
-    annee_debut: 2012, annee_fin: 2019, km_bonne_idee: 80000, km_ok: 140000,
-    description: 'Citadine essence trois cylindres.',
-    problemes: [
-      { titre: 'Courroie de distribution qui se dégrade', gravite: 'haute', km_apparition: 60000, description: 'La courroie baigne dans l\'huile et peut se désagréger. Exige la preuve de son remplacement.' },
-      { titre: 'Consommation d\'huile', gravite: 'haute', km_apparition: 60000, description: 'Contrôle le niveau d\'huile et demande l\'historique des appoints.' }
-    ]
-  },
-  {
-    marque: 'Peugeot', modele: '308 II', motorisation: '1.6 BlueHDi 120', carburant: 'diesel',
-    annee_debut: 2013, annee_fin: 2021, km_bonne_idee: 110000, km_ok: 190000,
-    description: 'Compacte diesel avec système AdBlue.',
-    problemes: [
-      { titre: 'Système AdBlue défaillant', gravite: 'haute', km_apparition: 80000, description: 'Message d\'alerte AdBlue ou compte à rebours avant non-démarrage. Réparation coûteuse.' },
-      { titre: 'Filtre à particules', gravite: 'moyenne', km_apparition: 120000, description: 'À surveiller si la voiture a surtout roulé en ville.' }
-    ]
-  },
-  {
-    marque: 'Volkswagen', modele: 'Golf VII', motorisation: '1.6 TDI 110', carburant: 'diesel',
-    annee_debut: 2012, annee_fin: 2019, km_bonne_idee: 130000, km_ok: 230000,
-    description: 'Compacte diesel réputée endurante.',
-    problemes: [
-      { titre: 'Boîte DSG à 7 rapports (si équipée)', gravite: 'haute', km_apparition: 100000, description: 'À-coups à basse vitesse. Demande les factures d\'entretien de la boîte.' },
-      { titre: 'Vanne EGR', gravite: 'moyenne', km_apparition: 150000, description: 'Perte de puissance et voyant moteur.' }
-    ]
-  },
-  {
-    marque: 'Volkswagen', modele: 'Polo VI', motorisation: '1.0 TSI 95', carburant: 'essence',
-    annee_debut: 2017, annee_fin: 2024, km_bonne_idee: 110000, km_ok: 200000,
-    description: 'Citadine essence turbo.',
-    problemes: [
-      { titre: 'Fuite de pompe à eau', gravite: 'moyenne', km_apparition: 80000, description: 'Traces de liquide de refroidissement côté moteur et niveau qui baisse.' },
-      { titre: 'Boîte DSG à 7 rapports (si équipée)', gravite: 'moyenne', km_apparition: 100000, description: 'Teste en circulation lente et en côte.' }
-    ]
-  },
-  {
-    marque: 'Volkswagen', modele: 'Passat B8', motorisation: '2.0 TDI 150', carburant: 'diesel',
-    annee_debut: 2014, annee_fin: 2023, km_bonne_idee: 150000, km_ok: 250000,
-    description: 'Grande routière diesel, souvent à fort kilométrage.',
-    problemes: [
-      { titre: 'Filtre à particules et AdBlue', gravite: 'moyenne', km_apparition: 150000, description: 'Vérifie les voyants et l\'historique d\'entretien.' }
-    ]
-  },
-  {
-    marque: 'Citroën', modele: 'C3 III', motorisation: '1.2 PureTech 82', carburant: 'essence',
-    annee_debut: 2016, annee_fin: 2024, km_bonne_idee: 80000, km_ok: 140000,
-    description: 'Citadine essence trois cylindres.',
-    problemes: [
-      { titre: 'Courroie de distribution qui se dégrade', gravite: 'haute', km_apparition: 60000, description: 'Même moteur que la Peugeot 208 1.2 PureTech. Exige la preuve du remplacement.' }
-    ]
-  },
-  {
-    marque: 'Toyota', modele: 'Yaris III', motorisation: '1.5 Hybride 100', carburant: 'hybride',
-    annee_debut: 2012, annee_fin: 2020, km_bonne_idee: 150000, km_ok: 250000,
-    description: 'Citadine hybride non rechargeable.',
-    problemes: [
-      { titre: 'Batterie 12 V qui se décharge', gravite: 'faible', km_apparition: null, description: 'Après une longue immobilisation, la petite batterie peut empêcher le démarrage.' }
-    ]
-  }
-];
+const DONNEES = require('./donnees/vehicules.json');
 
 // [libellé, conseil, éliminatoire, concerne]
 const P = (libelle, conseil, eliminatoire = false, concerne = null) => ({ libelle, conseil, eliminatoire, concerne });
@@ -251,42 +167,98 @@ const CHECKLIST = [
   ] }
 ];
 
-/** Insère les données d'exemple uniquement dans les tables vides. */
-function seedIfEmpty(db) {
-  const nbVehicules = db.prepare('SELECT COUNT(*) AS n FROM vehicules').get().n;
-  if (nbVehicules === 0) {
-    const insVehicule = db.prepare(`
-      INSERT INTO vehicules (marque, modele, motorisation, carburant, annee_debut, annee_fin, km_bonne_idee, km_ok, description)
-      VALUES (@marque, @modele, @motorisation, @carburant, @annee_debut, @annee_fin, @km_bonne_idee, @km_ok, @description)
-    `);
-    const insProbleme = db.prepare(`
-      INSERT INTO problemes (vehicule_id, titre, description, gravite, km_apparition)
-      VALUES (@vehicule_id, @titre, @description, @gravite, @km_apparition)
-    `);
-    transaction(db, () => {
-      for (const { problemes, ...v } of VEHICULES) {
-        const { lastInsertRowid } = insVehicule.run(v);
-        for (const p of problemes) insProbleme.run({ ...p, vehicule_id: lastInsertRowid });
-      }
-    });
-  }
-
-  const nbPoints = db.prepare('SELECT COUNT(*) AS n FROM checklist_points').get().n;
-  if (nbPoints === 0) {
-    const insPoint = db.prepare(`
-      INSERT INTO checklist_points (categorie, ordre, libelle, conseil, eliminatoire, concerne)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `);
-    transaction(db, () => {
-      let ordre = 0;
-      for (const { categorie, points } of CHECKLIST) {
-        for (const p of points) {
-          ordre += 1;
-          insPoint.run(categorie, ordre, p.libelle, p.conseil, p.eliminatoire ? 1 : 0, p.concerne);
-        }
-      }
-    });
-  }
+function lignes(valeur) {
+  return Array.isArray(valeur) ? valeur.filter(Boolean).join('\n') : (valeur || '');
 }
 
-module.exports = { seedIfEmpty };
+/** Importe les véhicules du fichier si sa version est plus récente que celle de la base. */
+function importerVehicules(db) {
+  const ligne = db.prepare("SELECT valeur FROM meta WHERE cle = 'version_vehicules'").get();
+  const versionBase = ligne ? Number(ligne.valeur) : 0;
+  if (versionBase >= DONNEES.version) return { importe: false };
+
+  const trouver = db.prepare(`
+    SELECT id FROM vehicules
+    WHERE lower(marque) = lower(@marque) AND lower(modele) = lower(@modele) AND lower(motorisation) = lower(@motorisation)
+  `);
+  const inserer = db.prepare(`
+    INSERT INTO vehicules (marque, modele, motorisation, carburant, annee_debut, annee_fin, km_bonne_idee, km_ok,
+      description, puissance_ch, boite, distribution, points_forts, justification_seuils, sources)
+    VALUES (@marque, @modele, @motorisation, @carburant, @annee_debut, @annee_fin, @km_bonne_idee, @km_ok,
+      @description, @puissance_ch, @boite, @distribution, @points_forts, @justification_seuils, @sources)
+  `);
+  const mettreAJour = db.prepare(`
+    UPDATE vehicules SET carburant = @carburant, annee_debut = @annee_debut, annee_fin = @annee_fin,
+      km_bonne_idee = @km_bonne_idee, km_ok = @km_ok, description = @description, puissance_ch = @puissance_ch,
+      boite = @boite, distribution = @distribution, points_forts = @points_forts,
+      justification_seuils = @justification_seuils, sources = @sources, updated_at = datetime('now')
+    WHERE id = @id
+  `);
+  const viderProblemes = db.prepare('DELETE FROM problemes WHERE vehicule_id = ?');
+  const insererProbleme = db.prepare(`
+    INSERT INTO problemes (vehicule_id, titre, description, gravite, km_apparition, annees_concernees, source)
+    VALUES (@vehicule_id, @titre, @description, @gravite, @km_apparition, @annees_concernees, @source)
+  `);
+
+  let ajoutes = 0;
+  let misAJour = 0;
+  transaction(db, () => {
+    for (const v of DONNEES.vehicules) {
+      const valeurs = {
+        marque: v.marque, modele: v.modele, motorisation: v.motorisation, carburant: v.carburant,
+        annee_debut: v.annee_debut, annee_fin: v.annee_fin ?? null,
+        km_bonne_idee: v.km_bonne_idee, km_ok: v.km_ok,
+        description: v.description || '', puissance_ch: v.puissance_ch ?? null,
+        boite: v.boite || '', distribution: v.distribution || '',
+        points_forts: lignes(v.points_forts), justification_seuils: v.justification_seuils || '',
+        sources: lignes(v.sources)
+      };
+      const existant = trouver.get(valeurs);
+      let id;
+      if (existant) {
+        id = existant.id;
+        mettreAJour.run({ ...valeurs, id });
+        viderProblemes.run(id);
+        misAJour += 1;
+      } else {
+        id = inserer.run(valeurs).lastInsertRowid;
+        ajoutes += 1;
+      }
+      for (const p of v.problemes || []) {
+        insererProbleme.run({
+          vehicule_id: id, titre: p.titre, description: p.description || '', gravite: p.gravite,
+          km_apparition: p.km_apparition ?? null, annees_concernees: p.annees_concernees || '', source: p.source || ''
+        });
+      }
+    }
+    db.prepare("INSERT INTO meta (cle, valeur) VALUES ('version_vehicules', ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur")
+      .run(String(DONNEES.version));
+  });
+  return { importe: true, ajoutes, misAJour };
+}
+
+function importerChecklist(db) {
+  const nbPoints = db.prepare('SELECT COUNT(*) AS n FROM checklist_points').get().n;
+  if (nbPoints > 0) return;
+  const insPoint = db.prepare(`
+    INSERT INTO checklist_points (categorie, ordre, libelle, conseil, eliminatoire, concerne)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `);
+  transaction(db, () => {
+    let ordre = 0;
+    for (const { categorie, points } of CHECKLIST) {
+      for (const p of points) {
+        ordre += 1;
+        insPoint.run(categorie, ordre, p.libelle, p.conseil, p.eliminatoire ? 1 : 0, p.concerne);
+      }
+    }
+  });
+}
+
+/** Prépare les données au démarrage (nom conservé pour compatibilité). */
+function seedIfEmpty(db) {
+  importerChecklist(db);
+  return importerVehicules(db);
+}
+
+module.exports = { seedIfEmpty, importerVehicules };

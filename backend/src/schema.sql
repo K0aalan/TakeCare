@@ -17,6 +17,13 @@ CREATE TABLE IF NOT EXISTS vehicules (
   km_bonne_idee INTEGER NOT NULL CHECK (km_bonne_idee > 0),
   km_ok         INTEGER NOT NULL CHECK (km_ok > km_bonne_idee),
   description   TEXT    NOT NULL DEFAULT '',
+  -- Informations techniques et sources (ajoutées en version 2 des données)
+  puissance_ch         INTEGER,
+  boite                TEXT NOT NULL DEFAULT '',
+  distribution         TEXT NOT NULL DEFAULT '',
+  points_forts         TEXT NOT NULL DEFAULT '',  -- un point par ligne
+  justification_seuils TEXT NOT NULL DEFAULT '',
+  sources              TEXT NOT NULL DEFAULT '',  -- une adresse web par ligne
   created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
@@ -29,7 +36,15 @@ CREATE TABLE IF NOT EXISTS problemes (
   description    TEXT    NOT NULL DEFAULT '',
   gravite        TEXT    NOT NULL CHECK (gravite IN ('haute', 'moyenne', 'faible')),
   km_apparition  INTEGER,
+  annees_concernees TEXT NOT NULL DEFAULT '',
+  source         TEXT    NOT NULL DEFAULT '',     -- adresse web de la source
   created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Informations internes, par exemple la version des données importées.
+CREATE TABLE IF NOT EXISTS meta (
+  cle    TEXT PRIMARY KEY,
+  valeur TEXT NOT NULL
 );
 
 -- Points de la check-list de visite.
