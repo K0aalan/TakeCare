@@ -43,7 +43,7 @@ function ficheTechnique(v) {
   ].filter(([, valeur]) => valeur);
   return el('section', { class: 'carte pile', 'aria-labelledby': 'titre-technique' },
     el('h2', { id: 'titre-technique', style: 'font-size:20px' }, 'Fiche technique'),
-    el('dl', { class: 'fiche-technique' }, lignes.map(([nom, valeur]) => [el('dt', {}, nom), el('dd', {}, valeur)]))
+    el('dl', { class: 'fiche-technique' }, lignes.flatMap(([nom, valeur]) => [el('dt', {}, nom), el('dd', {}, valeur)]))
   );
 }
 
