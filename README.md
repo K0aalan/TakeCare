@@ -14,7 +14,15 @@ L'utilisateur choisit la marque, le modèle, la motorisation et le kilométrage 
 
 Une page **Gestion** permet d'ajouter, modifier et supprimer les véhicules et leurs problèmes connus (CRUD). Tout est enregistré dans une base SQLite.
 
-> Les véhicules, seuils et problèmes fournis au démarrage sont des **données d'exemple** pour démontrer l'application. Ils ne remplacent pas l'avis d'un professionnel.
+### Les données
+
+La base contient **144 véhicules** : 75 modèles parmi les plus courants en occasion en France, avec en général deux motorisations chacun. Elle recense **437 problèmes connus**.
+
+- **Problèmes connus** : chacun cite sa source, une page web consultée en décembre 2026 (fiches-auto.fr, Caradisiac, L'argus…). Beaucoup viennent d'avis de propriétaires : ils sont indicatifs, pas statistiques.
+- **Seuils de kilométrage** : c'est une **estimation Take Care**, justifiée pour chaque véhicule (« Pourquoi ces seuils ? »). Ils dépendent du moteur, pas de la marque.
+- **Fiche technique** : puissance, boîte, distribution et années de production. Certaines valeurs n'étaient pas dans les sources consultées : elles sont à vérifier.
+
+Take Care aide à préparer une visite. Il ne remplace pas l'avis d'un professionnel.
 
 | Accueil | Fiche véhicule |
 |---|---|
@@ -57,7 +65,9 @@ Ouvrir ensuite **http://localhost:3000** dans le navigateur.
 
 Configuration facultative : pour changer le port ou l'emplacement de la base, copier `backend/.env.example` en `backend/.env` et modifier les valeurs (`copy backend\.env.example backend\.env` sous Windows).
 
-Au premier lancement, le fichier `backend/data/takecare.db` est créé et rempli avec les données d'exemple.
+Au premier lancement, le fichier `backend/data/takecare.db` est créé et rempli avec les véhicules et la check-list.
+
+**Mise à jour des données.** Les véhicules viennent du fichier `backend/src/donnees/vehicules.json`, qui porte un numéro de version. Au démarrage, si ce numéro est plus récent que celui de la base, les véhicules du fichier sont ajoutés ou mis à jour (même marque, modèle et motorisation). Les véhicules ajoutés à la main dans Gestion sont conservés. Une base créée avec une ancienne version reçoit les nouvelles colonnes automatiquement, sans perte de données.
 
 ### Vérifier la persistance des données
 
@@ -65,7 +75,7 @@ Au premier lancement, le fichier `backend/data/takecare.db` est créé et rempli
 2. Arrêter le serveur (`Ctrl + C`), puis le relancer avec `npm start`.
 3. Le véhicule est toujours là : il est enregistré dans le fichier `backend/data/takecare.db`.
 
-Pour repartir de zéro, arrêter le serveur et supprimer ce fichier : il sera recréé avec les données d'exemple.
+Pour repartir de zéro, arrêter le serveur et supprimer ce fichier : il sera recréé au prochain démarrage.
 
 ### Lancer les tests
 
@@ -88,7 +98,8 @@ TakeCare/
 │   │   ├── app.js       Application Express : routes /api + fichiers du frontend
 │   │   ├── db.js        Ouverture du fichier SQLite et création des tables
 │   │   ├── schema.sql   Structure de la base
-│   │   ├── seed.js      Données d'exemple insérées si la base est vide
+│   │   ├── seed.js      Check-list et import versionné des véhicules
+│   │   ├── donnees/     vehicules.json : 144 véhicules et leurs problèmes sourcés
 │   │   ├── validation.js Contrôle des données reçues
 │   │   ├── verdict.js   Calcul du verdict selon les seuils du véhicule
 │   │   └── routes/      vehicules.js, problemes.js, checklist.js
@@ -112,8 +123,9 @@ TakeCare/
 
 | Table | Rôle | Champs principaux |
 |---|---|---|
-| `vehicules` | Un modèle et une motorisation sur une période | `marque`, `modele`, `motorisation`, `carburant`, `annee_debut`, `annee_fin`, `km_bonne_idee`, `km_ok`, `description` |
-| `problemes` | Problèmes connus d'un véhicule | `vehicule_id` (clé étrangère), `titre`, `description`, `gravite` (haute, moyenne, faible), `km_apparition` |
+| `vehicules` | Un modèle et une motorisation sur une période | `marque`, `modele`, `motorisation`, `carburant`, `annee_debut`, `annee_fin`, `km_bonne_idee`, `km_ok`, `description`, `puissance_ch`, `boite`, `distribution`, `points_forts`, `justification_seuils`, `sources` |
+| `problemes` | Problèmes connus d'un véhicule | `vehicule_id` (clé étrangère), `titre`, `description`, `gravite` (haute, moyenne, faible), `km_apparition`, `annees_concernees`, `source` |
+| `meta` | Informations internes | `cle`, `valeur` (par exemple la version des données importées) |
 | `checklist_points` | Points de la check-list | `categorie`, `ordre`, `libelle`, `conseil`, `eliminatoire`, `concerne` (vide = tous, sinon un carburant) |
 
 Supprimer un véhicule supprime ses problèmes connus (`ON DELETE CASCADE`).
