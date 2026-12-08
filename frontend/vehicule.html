@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care · Fiche véhicule</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html"><img src="/assets/logo.png" alt="Take Care, accueil" width="92" height="54"></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Rechercher</a>
+        <a href="gestion.html">Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <div class="section" style="gap:16px">
+      <a href="index.html" style="font-weight:700">← Nouvelle recherche</a>
+      <div id="message" class="message erreur" role="alert" hidden></div>
+      <div id="fiche"></div>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="titre" style="font-size:15px;letter-spacing:1px">Take Care · Vérifie avant d'acheter</span>
+      <span class="discret">Données d'exemple : les seuils et problèmes affichés sont à vérifier.</span>
+    </div>
+  </footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/vehicule.js"></script>
+</body>
+</html>
